@@ -17,7 +17,8 @@
 		"paths": {
 			"@common/*": ["./src/common/*"],
 			"@core/*": ["./src/core/*"],
-			"@modules/*": ["./src/modules/*"]
+			"@modules/*": ["./src/modules/*"],
+			"@shared/*": ["./src/shared/*"]
 		}
 	},
 	"include": ["./src/**/*"]

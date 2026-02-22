@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { User } from '@modules/auth/entities/user.entity';
-import { UserRole, Username } from '@common/types/jwt-payload.interface';
+import { UserRole, Username } from '@shared/types/jwt-payload.interface';
 
 const INITIAL_USERS = [
 	{ login: 'roma', password: 'roma', role: UserRole.User },

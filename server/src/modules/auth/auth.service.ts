@@ -1,11 +1,12 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { User } from './entities/user.entity';
-import { JwtPayload, UserRole, Username } from '@common/types/jwt-payload.interface';
+import { JwtPayload, UserRole, Username } from '@shared/types/jwt-payload.interface';
 import { AuthResponseDto } from './dto/auth.dto';
+import { InvalidCredentialsException } from '@common/exceptions/app.exceptions';
 
 @Injectable()
 export class AuthService {
@@ -21,7 +22,7 @@ export class AuthService {
     if (existingUser) {
       const isPasswordValid = await bcrypt.compare(password, existingUser.password_hash);
       if (!isPasswordValid) {
-        throw new UnauthorizedException('Неверный логин или пароль');
+        throw new InvalidCredentialsException();
       }
       return this.signToken(existingUser);
     }

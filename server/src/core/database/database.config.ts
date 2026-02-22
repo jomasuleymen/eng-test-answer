@@ -1,10 +1,10 @@
-import { ConfigService } from '@nestjs/config';
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
+import { EnvConfigService } from '../config/env-config.service';
 
-export function getDatabaseConfig(configService: ConfigService): TypeOrmModuleOptions {
+export function getDatabaseConfig(envConfig: EnvConfigService): TypeOrmModuleOptions {
   return {
     type: 'postgres',
-    url: configService.getOrThrow<string>('DB_URI'),
+    url: envConfig.getDbUri(),
     autoLoadEntities: true,
     synchronize: true,
   };

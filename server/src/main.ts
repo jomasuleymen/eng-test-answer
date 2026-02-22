@@ -2,23 +2,25 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
-import { ConfigService } from '@nestjs/config';
+import { EnvConfigService } from '@core/config/env-config.service';
+import { GlobalExceptionFilter } from '@common/filters/global-exception.filter';
 
 async function bootstrap() {
-	const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule);
 
-	app.enableCors();
-	app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
+  app.enableCors();
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
+  app.useGlobalFilters(new GlobalExceptionFilter());
 
-	const swaggerConfig = new DocumentBuilder().addBearerAuth().build();
+  const swaggerConfig = new DocumentBuilder().addBearerAuth().build();
 
-	const document = SwaggerModule.createDocument(app, swaggerConfig);
-	SwaggerModule.setup('api', app, document);
+  const document = SwaggerModule.createDocument(app, swaggerConfig);
+  SwaggerModule.setup('api', app, document);
 
-	const configService = app.get(ConfigService);
+  const envConfig = app.get(EnvConfigService);
 
-	const port = configService.getOrThrow<number>('PORT');
-	await app.listen(port);
+  const port = envConfig.getServerPort();
+  await app.listen(port);
 }
 
 bootstrap();

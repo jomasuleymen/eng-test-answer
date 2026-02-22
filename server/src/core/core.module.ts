@@ -1,7 +1,8 @@
 import { Global, Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { validate } from './config/env.validation';
+import { EnvConfigService } from './config/env-config.service';
 import { getDatabaseConfig } from './database/database.config';
 import { SeedService } from './seed/seed.service';
 import { User } from '@modules/auth/entities/user.entity';
@@ -14,11 +15,12 @@ import { User } from '@modules/auth/entities/user.entity';
       validate,
     }),
     TypeOrmModule.forRootAsync({
-      inject: [ConfigService],
+      inject: [EnvConfigService],
       useFactory: getDatabaseConfig,
     }),
     TypeOrmModule.forFeature([User]),
   ],
-  providers: [SeedService],
+  providers: [SeedService, EnvConfigService],
+  exports: [EnvConfigService],
 })
 export class CoreModule {}

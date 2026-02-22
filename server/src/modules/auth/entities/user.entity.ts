@@ -1,5 +1,5 @@
 import { Column, Entity, PrimaryColumn } from 'typeorm';
-import { UserRole } from '@common/types/jwt-payload.interface';
+import { UserRole } from '@shared/types/jwt-payload.interface';
 
 @Entity('users')
 export class User {
