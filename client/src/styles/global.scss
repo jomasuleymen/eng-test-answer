@@ -1,0 +1,40 @@
+:root {
+  --font-family-base: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-bg-app: #111;
+  --color-bg-surface: #1a1a1a;
+  --color-bg-input: #222;
+
+  --color-text-primary: #eee;
+  --color-text-secondary: #aaa;
+  --color-text-muted: #888;
+
+  --color-border-subtle: #333;
+  --color-border-default: #444;
+
+  --color-accent: #4a8;
+  --color-accent-hover: #5b9;
+  --color-accent-soft: #6c6;
+  --color-danger: #e55;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-bg-app);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}

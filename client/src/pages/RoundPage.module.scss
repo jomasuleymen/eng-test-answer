@@ -1,0 +1,50 @@
+.container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.backLink {
+  color: var(--color-accent);
+  font-size: 14px;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.phaseTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.userName {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.gooseArea {
+  margin: 32px 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.score {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
